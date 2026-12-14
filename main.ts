@@ -10,6 +10,13 @@ const EXCUSE =
 function validateExcuse(text: string): void {
   const trimmed = text.trim();
 
+  if (text !== trimmed) {
+    throw new Error("Excuse must not have leading or trailing whitespace.");
+  }
+  if (/[\u0000-\u001f\u007f]/.test(text)) {
+    throw new Error("Excuse must not contain control characters.");
+  }
+
   if (trimmed.length === 0) {
     throw new Error("Excuse must not be empty or whitespace only.");
   }
