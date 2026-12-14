@@ -28,8 +28,8 @@ function validateExcuse(text: string): void {
     throw new Error("Excuse must be exactly one sentence ending in . ! or ?");
   }
 
-  // Reject doubled spaces so the line reads cleanly out loud.
-  if (/ {2,}/.test(trimmed)) {
+  // Reject tabs and doubled spaces so the line reads cleanly out loud.
+  if (/\t| {2,}/.test(trimmed)) {
     throw new Error("Excuse must not contain repeated spaces.");
   }
 }
